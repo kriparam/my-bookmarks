@@ -48,8 +48,6 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   }, [setOpen]);
 
-  if (!open) return null;
-
   const catMap = new Map(categories.map((c) => [c.id, c.name]));
 
   const openResult = (index: number) => {
@@ -81,6 +79,8 @@ export function CommandPalette() {
     const el = listRef.current?.children[activeIndex] as HTMLElement | undefined;
     el?.scrollIntoView({ block: "nearest" });
   }, [activeIndex]);
+
+  if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[15vh]">

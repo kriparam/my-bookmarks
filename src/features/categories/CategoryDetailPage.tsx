@@ -20,14 +20,15 @@ export function CategoryDetailPage() {
   const [filter, setFilter] = useState<BookmarkFilter>({ sort: "name-asc" });
 
   const category = categories.find((c) => c.id === categoryId);
-  const effectiveFilter: BookmarkFilter = { ...filter, categoryId: category?.id };
-
   const results = useMemo(
     () =>
       category
-        ? filterAndSortBookmarks(bookmarks, categories, effectiveFilter)
+        ? filterAndSortBookmarks(bookmarks, categories, {
+            ...filter,
+            categoryId: category.id,
+          })
         : [],
-    [bookmarks, categories, category, effectiveFilter]
+    [bookmarks, categories, filter, category]
   );
 
   if (!category) {
@@ -96,7 +97,7 @@ export function CategoryDetailPage() {
       <BookmarkToolbar
         bookmarks={bookmarks}
         categories={categories}
-        filter={effectiveFilter}
+        filter={{ ...filter, categoryId: category.id }}
         onFilterChange={(patch) => setFilter((f) => ({ ...f, ...patch }))}
         resultCount={results.length}
         totalCount={total}
